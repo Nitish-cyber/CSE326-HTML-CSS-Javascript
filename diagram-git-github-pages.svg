@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <rect width="820" height="260" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="410" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a5f" text-anchor="middle">Git Workflow &amp; GitHub Pages Deployment Pipeline</text>
+
+  <!-- Step 1 -->
+  <rect x="25" y="75" width="165" height="90" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="107" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">1. Working Folder</text>
+  <text x="107" y="124" font-family="Consolas, monospace" font-size="11.5" fill="#431407" text-anchor="middle">index.html, css/, js/</text>
+  <text x="107" y="146" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#c2410c" text-anchor="middle">git add .</text>
+
+  <!-- Step 2 -->
+  <rect x="225" y="75" width="165" height="90" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="307" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">2. Staging Area</text>
+  <text x="307" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#78350f" text-anchor="middle">Ready for snapshot</text>
+  <text x="307" y="146" font-family="Consolas, monospace" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">git commit -m "msg"</text>
+
+  <!-- Step 3 -->
+  <rect x="425" y="75" width="165" height="90" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="507" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">3. Local Git Repo</text>
+  <text x="507" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e3a5f" text-anchor="middle">Saved commit history</text>
+  <text x="507" y="146" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">git push origin main</text>
+
+  <!-- Step 4 -->
+  <rect x="625" y="75" width="170" height="90" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="710" y="102" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">4. GitHub &amp; Pages</text>
+  <text x="710" y="124" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#14532d" text-anchor="middle">Settings → Pages</text>
+  <text x="710" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="middle">Live HTTPS Website!</text>
+
+  <!-- Connectors + animated dot -->
+  <line x1="190" y1="120" x2="225" y2="120" stroke="#475569" stroke-width="2.5"/>
+  <line x1="390" y1="120" x2="425" y2="120" stroke="#475569" stroke-width="2.5"/>
+  <line x1="590" y1="120" x2="625" y2="120" stroke="#475569" stroke-width="2.5"/>
+
+  <circle cy="120" r="5" fill="#2563eb">
+    <animate attributeName="cx" values="192;222;392;422;592;622" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <text x="410" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" fill="#334155" text-anchor="middle">Tip: GitHub Pages needs index.html at root and relative paths (e.g. ./style.css, matching lowercase filenames).</text>
+</svg>

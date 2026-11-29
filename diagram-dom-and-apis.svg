@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300">
+  <rect width="780" height="300" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="390" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a5f" text-anchor="middle">DOM Tree &amp; Event-Driven Interactivity</text>
+
+  <!-- DOM Tree Left -->
+  <rect x="135" y="54" width="120" height="34" rx="8" fill="#1e3a5f"/>
+  <text x="195" y="76" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">document</text>
+
+  <line x1="195" y1="88" x2="195" y2="108" stroke="#64748b" stroke-width="2"/>
+  <rect x="145" y="108" width="100" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="195" y="129" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#1e40af" text-anchor="middle">&lt;html&gt;</text>
+
+  <line x1="195" y1="140" x2="115" y2="168" stroke="#64748b" stroke-width="2"/>
+  <line x1="195" y1="140" x2="275" y2="168" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="65" y="168" width="100" height="32" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="115" y="189" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#1e293b" text-anchor="middle">&lt;head&gt;</text>
+
+  <rect x="225" y="168" width="100" height="32" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="275" y="189" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">&lt;body&gt;</text>
+
+  <line x1="275" y1="200" x2="225" y2="230" stroke="#64748b" stroke-width="2"/>
+  <line x1="275" y1="200" x2="335" y2="230" stroke="#64748b" stroke-width="2"/>
+
+  <rect x="175" y="230" width="95" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="222" y="251" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">&lt;h1&gt;</text>
+
+  <rect x="285" y="230" width="105" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="337" y="251" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">&lt;button&gt;</text>
+
+  <!-- Interactive Loop Right -->
+  <rect x="435" y="58" width="310" height="212" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="590" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a5f" text-anchor="middle">How Interactive Pages Work</text>
+
+  <rect x="455" y="100" width="270" height="34" rx="6" fill="#dbeafe"/>
+  <text x="590" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">1. User acts (clicks button / types input)</text>
+
+  <rect x="455" y="144" width="270" height="34" rx="6" fill="#fef3c7"/>
+  <text x="590" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400e" text-anchor="middle">2. addEventListener() runs JS callback</text>
+
+  <rect x="455" y="188" width="270" height="34" rx="6" fill="#dcfce7"/>
+  <text x="590" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">3. JS updates DOM (.textContent / .style)</text>
+
+  <circle cx="445" cy="117" r="5" fill="#2563eb">
+    <animate attributeName="cy" values="117;161;205;117" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <text x="590" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#475569" text-anchor="middle">No page reload needed — instant UI update!</text>
+</svg>

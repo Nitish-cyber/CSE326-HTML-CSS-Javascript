@@ -1,0 +1,6 @@
+# Track ONLY root reading guides, diagrams, README.md, and .gitignore (no folders on GitHub)
+/*
+!.gitignore
+!README.md
+!Unit-*.md
+!diagram-*.svg

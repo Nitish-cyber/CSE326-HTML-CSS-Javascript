@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330">
+  <rect width="780" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="390" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a5f" text-anchor="middle">CSS Box Model (From Inside Out: Content → Padding → Border → Margin)</text>
+
+  <!-- Margin -->
+  <rect x="60" y="52" width="430" height="250" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="275" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">MARGIN (Transparent space OUTSIDE border)</text>
+
+  <!-- Border -->
+  <rect x="105" y="88" width="340" height="190" rx="8" fill="#fef08a" stroke="#ca8a04" stroke-width="4"/>
+  <text x="275" y="110" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#854d0e" text-anchor="middle">BORDER (Surrounds padding &amp; content)</text>
+
+  <!-- Padding -->
+  <rect x="145" y="124" width="260" height="130" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="275" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">PADDING (Space INSIDE border)</text>
+
+  <!-- Content -->
+  <rect x="185" y="160" width="180" height="72" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2">
+    <animate attributeName="stroke-width" values="2;4;2" dur="2.5s" repeatCount="indefinite"/>
+  </rect>
+  <text x="275" y="192" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">CONTENT</text>
+  <text x="275" y="212" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Text / Image (width × height)</text>
+
+  <!-- Formula Card on Right -->
+  <rect x="515" y="58" width="235" height="238" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="632" y="86" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e3a5f" text-anchor="middle">box-sizing Rules</text>
+  <line x1="530" y1="98" x2="735" y2="98" stroke="#e2e8f0"/>
+
+  <text x="530" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#b91c1c">1. content-box (default):</text>
+  <text x="530" y="140" font-family="Consolas, monospace" font-size="11" fill="#334155">width: 200px; padding: 20px;</text>
+  <text x="530" y="156" font-family="Consolas, monospace" font-size="11" fill="#334155">border: 5px solid;</text>
+  <text x="530" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e293b">Total = 200 + 40 + 10 = 250px</text>
+
+  <line x1="530" y1="194" x2="735" y2="194" stroke="#e2e8f0"/>
+
+  <text x="530" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d">2. border-box (recommended):</text>
+  <text x="530" y="236" font-family="Consolas, monospace" font-size="11" fill="#334155">box-sizing: border-box;</text>
+  <text x="530" y="254" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#334155">Padding &amp; border stay inside!</text>
+  <text x="530" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d">Total Width = 200px</text>
+</svg>
