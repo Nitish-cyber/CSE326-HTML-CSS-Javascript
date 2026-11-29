@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 310" width="820" height="310">
+  <rect width="820" height="310" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="410" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a5f" text-anchor="middle">CSS Flexbox (1D Layout) vs. CSS Grid (2D Layout)</text>
+
+  <!-- Left: Flexbox -->
+  <rect x="28" y="50" width="370" height="236" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="213" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1e40af" text-anchor="middle">Flexbox (display: flex) — 1D Row OR Column</text>
+
+  <!-- Main axis arrow -->
+  <line x1="55" y1="102" x2="368" y2="102" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="213" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c" text-anchor="middle">Main Axis (justify-content) →</text>
+
+  <!-- Cross axis arrow -->
+  <line x1="55" y1="108" x2="55" y2="215" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="64" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d">Cross Axis (align-items) ↓</text>
+
+  <!-- Flex container box -->
+  <rect x="75" y="118" width="295" height="86" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="88" y="138" width="76" height="46" rx="6" fill="#2563eb"/>
+  <text x="126" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Item 1</text>
+  <rect x="184" y="138" width="76" height="46" rx="6" fill="#3b82f6"/>
+  <text x="222" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Item 2</text>
+  <rect x="280" y="138" width="76" height="46" rx="6" fill="#60a5fa"/>
+  <text x="318" y="166" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Item 3</text>
+
+  <text x="213" y="252" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="middle">justify-content: space-between; align-items: center;</text>
+  <text x="213" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Best for: Navbars, buttons, centering items</text>
+
+  <!-- Right: CSS Grid -->
+  <rect x="422" y="50" width="370" height="236" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="607" y="76" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">CSS Grid (display: grid) — 2D Rows AND Columns</text>
+
+  <rect x="448" y="96" width="318" height="128" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <!-- Row 1: spanning 2 cols + 1 col -->
+  <rect x="460" y="108" width="192" height="46" rx="6" fill="#16a34a"/>
+  <text x="556" y="136" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">grid-column: span 2;</text>
+  <rect x="662" y="108" width="92" height="46" rx="6" fill="#22c55e"/>
+  <text x="708" y="136" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">Card 2</text>
+
+  <!-- Row 2: 3 equal 1fr cols -->
+  <rect x="460" y="164" width="91" height="46" rx="6" fill="#4ade80"/>
+  <text x="505" y="192" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">1fr</text>
+  <rect x="561" y="164" width="91" height="46" rx="6" fill="#4ade80"/>
+  <text x="606" y="192" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">1fr</text>
+  <rect x="662" y="164" width="92" height="46" rx="6" fill="#4ade80"/>
+  <text x="708" y="192" font-family="Consolas, monospace" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">1fr</text>
+
+  <text x="607" y="252" font-family="Consolas, monospace" font-size="11" fill="#1e293b" text-anchor="middle">grid-template-columns: repeat(3, 1fr); gap: 10px;</text>
+  <text x="607" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Best for: Dashboards, card galleries, full page grids</text>
+</svg>

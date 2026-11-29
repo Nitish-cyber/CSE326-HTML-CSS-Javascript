@@ -1,7 +1,10 @@
 # Unit V: Interactive Web Development
 
+[← Prev: Unit IV](Unit-04-JavaScript-Fundamentals.md) · [🏠 Home](README.md) · [📂 Unit V PPT](CSE326%20PPTs/UNIT%20V%20CSE326.pptx) · [Next: Unit VI →](Unit-06-Web-App-Development-and-Deployment.md)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `UNIT V CSE326.pptx`, `UNIT V- JS_Browser_APIs.pptx`, & Practicals 17–25*
+> Aligned with `UNIT V CSE326.pptx`, `UNIT V- JS_Browser_APIs.pptx`, & Practicals 17–25.
 
 ![DOM Tree & Interactive Loop](diagram-dom-and-apis.svg)
 
@@ -138,6 +141,9 @@ const timerId = setInterval(() => { /* update clock */ }, 1000);
 ---
 
 ## 6. Web Storage API (`localStorage` & `sessionStorage`)
+
+![Fetch API and Web Storage](diagram-fetch-and-storage.svg)
+
 | Feature | `localStorage` | `sessionStorage` |
 |---|---|---|
 | Lifetime | Persists even after browser restarts | Cleared when the browser tab/session closes |
@@ -155,7 +161,9 @@ console.log(saved.theme); // "dark"
 localStorage.removeItem("user"); // deletes one key
 localStorage.clear();            // deletes ALL keys for this site
 ```
-*(Security Note: Never store passwords or private API keys in `localStorage` because any script on the page can read it.)*
+
+> [!WARNING]
+> Never store passwords or private API keys in `localStorage` because any JavaScript running on the page can read it!
 
 ---
 
@@ -204,7 +212,14 @@ zone.addEventListener("drop", e => {
   zone.appendChild(document.getElementById(id));
 });
 ```
-*(Accessibility Note: Always also provide keyboard buttons like "Move" because mouse drag-and-drop is hard for keyboard-only users.)*
+
+> [!IMPORTANT]
+> **Top 5 Unit V Exam Traps:**
+> 1. **`getMonth()` is 0-indexed:** January = `0`, December = `11`!
+> 2. **`addEventListener("click", fn)`:** Pass `fn` **without `()`** so it waits for the click.
+> 3. **`localStorage` stores strings only:** Use `JSON.stringify()` and `JSON.parse()` for objects/arrays; missing keys return `null`.
+> 4. **`fetch()` on 404/500:** Does NOT throw automatically — check `if (!res.ok)`.
+> 5. **Drag & Drop:** Calling `e.preventDefault()` in **`dragover`** is mandatory for `drop` to fire (and always add keyboard button alternatives!).
 
 ---
 
@@ -425,3 +440,7 @@ zone.addEventListener("drop", e => {
 30. **B** — `e.dataTransfer.setData()` / `getData()` passes dragged data.
 
 </details>
+
+---
+
+[← Prev: Unit IV](Unit-04-JavaScript-Fundamentals.md) · [🏠 Home](README.md) · [Next: Unit VI →](Unit-06-Web-App-Development-and-Deployment.md)

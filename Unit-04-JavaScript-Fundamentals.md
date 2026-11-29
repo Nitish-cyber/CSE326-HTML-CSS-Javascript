@@ -1,7 +1,10 @@
 # Unit IV: JavaScript Fundamentals
 
+[← Prev: Unit III](Unit-03-CSS-Cascading-Style-Sheets.md) · [🏠 Home](README.md) · [📂 Unit IV PPT](CSE326%20PPTs/Unit%20IV.pptx) · [Next: Unit V →](Unit-05-Interactive-Web-Development.md)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `Unit IV.pptx` & `k3p26wj/javascript.js`*
+> Aligned with `Unit IV.pptx` & `k3p26wj/javascript.js`.
 
 ![JavaScript Scope and Hoisting](diagram-js-scope-hoisting.svg)
 
@@ -195,6 +198,14 @@ console.log(Object.keys(car));  // ["make", "year", "start"]
 ```
 - **Object Constructor:** `function Book(title) { this.title = title; }` → `let b1 = new Book("Web Dev");` using **`new`**.
 - **Reference Behavior:** `const b = a;` makes both variables point to the **same** object in memory! Use `{ ...a }` to make a shallow copy.
+
+> [!IMPORTANT]
+> **Top 5 Unit IV Exam Traps:**
+> 1. **`typeof null` is `"object"`**, and **`typeof [1, 2]` is `"object"`** (use `Array.isArray(arr)`).
+> 2. **`var` leaks out of `{}` blocks** and hoists as `undefined`; `let`/`const` throw `ReferenceError` in the Temporal Dead Zone.
+> 3. **Arrow `{}` needs `return`:** `(a, b) => { a + b }` returns `undefined`!
+> 4. **6 Falsy Values:** `false`, `0`, `""`, `null`, `undefined`, `NaN` (`[]` and `{}` are truthy!).
+> 5. **`slice()` vs `splice()`:** `slice()` copies without changing the array; `splice()` modifies the original array.
 
 ---
 
@@ -424,3 +435,7 @@ console.log(Object.keys(car));  // ["make", "year", "start"]
 30. **B** — `b = a` copies the reference, so `b.score = 50` updates `a.score` too.
 
 </details>
+
+---
+
+[← Prev: Unit III](Unit-03-CSS-Cascading-Style-Sheets.md) · [🏠 Home](README.md) · [Next: Unit V →](Unit-05-Interactive-Web-Development.md)

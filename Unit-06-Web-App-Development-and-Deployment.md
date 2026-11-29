@@ -1,7 +1,10 @@
 # Unit VI: Web Application Development & Deployment
 
+[← Prev: Unit V](Unit-05-Interactive-Web-Development.md) · [🏠 Home](README.md) · [📂 Unit VI PPT](CSE326%20PPTs/UNIT%20-%206.pptx)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `UNIT - 6.pptx`*
+> Aligned with `UNIT - 6.pptx`.
 
 ![Git Workflow & GitHub Pages](diagram-git-github-pages.svg)
 
@@ -9,9 +12,20 @@
 
 ## 1. Debugging Techniques & 3 Types of Errors
 **Debugging** is the systematic process of finding, understanding, and fixing bugs in your code.
-1. **Syntax Error:** Breaks language grammar (e.g., `let msg = "Hello;` — missing quote/parenthesis). File won't even parse/run.
-2. **Runtime Error:** Grammar is valid, but code crashes while running (e.g., `ReferenceError`, `TypeError` reading `.name` of `null`, `RangeError`).
-3. **Logical Error:** Runs without crashing, yet displays the **wrong result** (e.g., `price + qty` instead of `price * qty`).
+1. **Syntax Error:** Breaks language grammar (`let msg = "Hello;` — missing quote/parenthesis). File won't even parse/run.
+2. **Runtime Error:** Grammar is valid, but code crashes while running (`ReferenceError`, `TypeError` reading `.name` of `null`, `RangeError`).
+3. **Logical Error:** Runs without crashing, yet displays the **wrong result** (`price + qty` instead of `price * qty`).
+
+```javascript
+// Useful debugging helpers in Browser Console / JS:
+const students = [{ name: "Aarav", marks: 85 }, { name: "Diya", marks: 92 }];
+console.table(students); // Prints a neat table in DevTools Console!
+
+function checkTotal(price, qty) {
+  debugger; // Pauses execution here automatically when DevTools is open!
+  return price * qty;
+}
+```
 
 **Debugging Workflow:** Observe expected vs actual → Read error type & `file:line` stack trace → Inspect with `console.log()` / `console.table()` or breakpoints → Fix & re-test.
 
@@ -58,17 +72,46 @@ function divide(a, b) {
 
 ## 4. Interactive UI, Client-Side Design & Code Organization
 - **Event-Driven UI:** User acts (`click`, `input`, `submit`) → listener runs → updates state → re-renders DOM cleanly.
-- **Live Search Example:** Listen to the **`input`** event and filter using `.toLowerCase().includes(query.toLowerCase())`. Show a helpful empty-state message if 0 items match, and disable submit buttons while `fetch()` is running to prevent double submits!
+- **Live Search & Double-Submit Protection:**
+```javascript
+// 1. Live Search on 'input' event
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  const filtered = items.filter(item => item.toLowerCase().includes(q));
+  listEl.textContent = filtered.length ? filtered.join(", ") : "No matching items found.";
+});
+
+// 2. Prevent double-click submits while fetch() runs
+submitBtn.disabled = true;
+try { await fetch("/api/order", { method: "POST" }); }
+finally { submitBtn.disabled = false; }
+```
 - **Separation of Concerns & Folder Structure:** Keep HTML (`index.html`), CSS (`css/styles.css`), JS (`js/app.js`), and images (`assets/`) organized separately.
 - **DRY (Don't Repeat Yourself):** Extract repeated code into small, single-purpose `camelCase` functions.
-- **ES Modules:** Use `<script type="module" src="./js/app.js"></script>` with `export` / `import { fn } from "./utils.js";` (requires a local server like VS Code Live Server due to `file://` CORS rules).
+- **ES Modules (`export` / `import`):** Requires a local HTTP server (`localhost`) because browsers block modules over `file://` due to CORS.
+```html
+<!-- index.html -->
+<script type="module" src="./js/app.js"></script>
+```
+```javascript
+// utils.js -> app.js
+export function formatName(name) { return name.trim(); }
+import { formatName } from "./utils.js";
+```
 
 ---
 
 ## 5. Website Performance & Best Practices
-- **Optimize Images:** Compress large photos, prefer modern **WebP** format, add `loading="lazy"` for below-the-fold images, and set `width`/`height` attributes to prevent layout jumping (**CLS**).
-- **Minify & Defer Scripts:** Minifying removes extra whitespace/comments. Use **`<script defer src="app.js"></script>`** so scripts download in parallel and execute in order AFTER HTML parsing finishes (`async` runs immediately out of order).
-- **Avoid DOM Thrashing:** Never do `ul.innerHTML += ...` 500 times inside a loop — build the HTML/DocumentFragment once and insert after the loop.
+```html
+<!-- Reserve space to prevent layout jump (CLS) + lazy-load off-screen images -->
+<img src="./assets/banner.webp" width="800" height="400" loading="lazy" alt="Banner">
+
+<!-- defer downloads in parallel and executes in order AFTER HTML parsing finishes -->
+<script defer src="./js/app.js"></script>
+```
+- **Optimize Images:** Compress large photos, prefer modern **WebP** format, add `loading="lazy"`, and set `width`/`height` attributes (**CLS** prevention).
+- **Minify & Defer vs Async:** Minifying removes extra whitespace/comments. `defer` waits for HTML parsing in order; `async` runs immediately when downloaded (out of order).
+- **Avoid DOM Thrashing:** Never do `ul.innerHTML += ...` 500 times inside a loop — build once and insert after the loop.
 - **Security & Quality:** Use `.textContent` for untrusted user/API text (prevents **XSS**), validate on the server too, serve over **HTTPS**, and test across browsers/viewports.
 
 ---
@@ -89,10 +132,15 @@ git push -u origin main          # Upload commits to GitHub
 
 ### Hosting Live with GitHub Pages
 - **GitHub Pages** hosts static **HTML, CSS, and client-side JS** sites for free over **HTTPS** (`Settings → Pages → select branch & folder`).
-- **3 Golden Rules so your live site doesn't 404:**
-  1. Name your home page **`index.html`** in the published root.
-  2. Use **relative paths** (`./css/style.css` or `css/style.css`, NOT `/css/style.css`, because project sites live at `/repo-name/`!).
-  3. Match **exact filename uppercase/lowercase** (Windows ignores case, but GitHub Pages runs on Linux where `Logo.PNG` ≠ `logo.png`!).
+```html
+<!-- WORKS on GitHub Pages project sites (relative path + matching lowercase!) -->
+<link rel="stylesheet" href="./css/style.css">
+<img src="./assets/logo.png" alt="Logo">
+
+<!-- FAILS on project sites (leading / misses /repo-name/, uppercase mismatch 404s on Linux!) -->
+<link rel="stylesheet" href="/css/style.css">
+<img src="Assets/Logo.PNG" alt="Logo">
+```
 
 ---
 
@@ -100,6 +148,14 @@ git push -u origin main          # Upload commits to GitHub
 - **GitHub Copilot** is an AI coding assistant in VS Code that suggests completions (press **`Tab`** to accept, **`Esc`** to dismiss), explains errors, refactors messy code, and writes test cases.
 - **Effective Prompting:** Give clear context, goal, and constraints (e.g., exact error message + surrounding HTML/JS).
 - **Developer Responsibility:** AI suggestions can be wrong, outdated, or insecure — **always read, understand, and test** every line in the browser/Node.js, and **never** share passwords or private API keys in prompts or client code!
+
+> [!IMPORTANT]
+> **Top 5 Unit VI Exam Traps:**
+> 1. **Elements edits are temporary:** Refreshing the browser discards CSS/DOM tweaks made in DevTools.
+> 2. **Logical vs Syntax error:** Logical errors run without crashing but give wrong math/output.
+> 3. **`finally` always runs:** Ideal for cleanup like hiding loading spinners or re-enabling submit buttons.
+> 4. **`git clone` vs `git pull`:** `clone` downloads the first time; `pull` updates an existing local repo.
+> 5. **GitHub Pages 404s:** Need `index.html` at root, **relative paths** (`./css/style.css`), and **exact case** filenames!
 
 ---
 
@@ -320,3 +376,7 @@ git push -u origin main          # Upload commits to GitHub
 30. **B** — Developers must always review, test, and verify AI-generated code and protect secrets.
 
 </details>
+
+---
+
+[← Prev: Unit V](Unit-05-Interactive-Web-Development.md) · [🏠 Home](README.md)

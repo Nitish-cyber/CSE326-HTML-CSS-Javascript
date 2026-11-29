@@ -1,7 +1,10 @@
 # Unit III: Cascading Style Sheets (CSS)
 
+[← Prev: Unit II](Unit-02-Semantic-HTML-and-Forms.md) · [🏠 Home](README.md) · [📂 Unit III PPT](CSE326%20PPTs/UNIT-%203%20CSS%20PROPERTIES.pptx) · [Next: Unit IV →](Unit-04-JavaScript-Fundamentals.md)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `Introduction to CSS.pptx` & `UNIT- 3 CSS PROPERTIES.pptx`*
+> Aligned with `Introduction to CSS.pptx` & `UNIT- 3 CSS PROPERTIES.pptx`.
 
 ![CSS Box Model](diagram-css-box-model.svg)
 
@@ -110,6 +113,9 @@ Every element is a box with 4 layers from inside out: **Content → Padding → 
 ---
 
 ## 6. Positioning Techniques (`position` & `z-index`)
+
+![CSS Positioning Modes](diagram-css-positioning.svg)
+
 | Value | Behavior |
 |---|---|
 | `static` | Default normal flow. Ignores `top`, `left`, and `z-index`! |
@@ -129,6 +135,9 @@ Every element is a box with 4 layers from inside out: **Content → Padding → 
 ---
 
 ## 7. Flexbox (1D) & CSS Grid (2D)
+
+![CSS Flexbox vs Grid](diagram-flexbox-vs-grid.svg)
+
 ### Flexbox (`display: flex`) — Best for 1D rows or columns (navbars, centering)
 ```css
 nav {
@@ -152,7 +161,8 @@ nav {
 }
 .featured { grid-column: span 2; } /* spans 2 columns */
 ```
-*(In a `400px` grid with `grid-template-columns: 1fr 3fr;`, columns are `100px` and `300px`.)*
+> [!TIP]
+> In a `400px` grid with `grid-template-columns: 1fr 3fr;`, the space divides into `1 + 3 = 4` parts → **`100px` and `300px`**.
 
 ---
 
@@ -196,6 +206,14 @@ img { max-width: 100%; height: auto; }
 }
 .box { animation: slide 1s linear infinite; }
 ```
+
+> [!IMPORTANT]
+> **Top 5 Unit III Exam Traps:**
+> 1. **Specificity:** Inline `style` > `#id` > `.class` / `:hover` / `[attr]` > `element` (`p`) > `*`.
+> 2. **Box Model:** `content-box` adds padding + border to `width`; **`border-box`** keeps total width equal to `width`.
+> 3. **Border:** `border: 2px red;` shows nothing unless `border-style` (e.g., `solid`) is included!
+> 4. **Static Positioning:** `top`, `left`, and `z-index` are ignored on `position: static`.
+> 5. **`::before` / `::after`:** Must include `content: "...";` to render.
 
 ---
 
@@ -416,3 +434,7 @@ img { max-width: 100%; height: auto; }
 30. **B** — `@keyframes` + `animation` support automatic start, multi-step timelines, and `infinite` loops.
 
 </details>
+
+---
+
+[← Prev: Unit II](Unit-02-Semantic-HTML-and-Forms.md) · [🏠 Home](README.md) · [Next: Unit IV →](Unit-04-JavaScript-Fundamentals.md)

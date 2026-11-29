@@ -1,7 +1,10 @@
 # Unit I: HTML Fundamentals
 
+[🏠 Home](README.md) · [📂 Unit I PPT](CSE326%20PPTs/UNIT%201%20CSE326%20PPT.pptx) · [Next: Unit II →](Unit-02-Semantic-HTML-and-Forms.md)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `UNIT 1 CSE326 PPT.pptx` & `CSE326_HTML_Logical_Semantic_TAGS UNIT2  pptx.pptx`*
+> Aligned with `UNIT 1 CSE326 PPT.pptx` & `CSE326_HTML_Logical_Semantic_TAGS UNIT2  pptx.pptx`.
 
 ![Client-Server & Web Triad](diagram-web-triad.svg)
 
@@ -230,6 +233,14 @@ Every HTML5 webpage follows this standard boilerplate:
   - Add descriptive **`alt`** text on meaningful images and descriptive link text (avoid `"Click here"`).
 - **Best Practices:** Write lowercase tags, close paired tags properly (`<h6>...</h6>`), quote attribute values, avoid obsolete tags (`<font>`, `<center>`, `<strike>`), and separate HTML, CSS, and JS into their own files.
 
+> [!IMPORTANT]
+> **Top 5 Unit I Exam Traps:**
+> 1. **Tag ≠ Element:** `<p>` is a tag; `<p>Hello</p>` is the full element.
+> 2. **Void tags have NO closing tag:** `<br>`, `<hr>`, `<img>`, `<input>`, `<meta>`, `<link>`.
+> 3. **Attributes go in the opening tag** (`<html lang="en">`), never the closing tag.
+> 4. **`id` is unique** to one element; **`class`** can be reused on many elements.
+> 5. **SVG `<line>` needs `stroke`** to be visible, and `<video autoplay>` usually needs **`muted`**.
+
 ---
 
 ## Practice MCQs (30 Questions — Based Strictly on This Reading Material)
@@ -449,3 +460,7 @@ Every HTML5 webpage follows this standard boilerplate:
 30. **B** — Search engines use `<meta name="description">` for search result snippets.
 
 </details>
+
+---
+
+[🏠 Home](README.md) · [Next: Unit II →](Unit-02-Semantic-HTML-and-Forms.md)

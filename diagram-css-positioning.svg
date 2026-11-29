@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 270" width="820" height="270">
+  <rect width="820" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="410" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e3a5f" text-anchor="middle">CSS Positioning Modes: static, relative, absolute, fixed</text>
+
+  <!-- 1. static -->
+  <rect x="24" y="54" width="180" height="190" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="114" y="78" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle">static (default)</text>
+  <rect x="44" y="96" width="140" height="36" rx="6" fill="#e2e8f0" stroke="#64748b"/>
+  <text x="114" y="119" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">Normal Flow</text>
+  <rect x="44" y="140" width="140" height="36" rx="6" fill="#cbd5e1" stroke="#475569"/>
+  <text x="114" y="163" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1e293b" text-anchor="middle">Ignores top/left</text>
+  <text x="114" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">z-index has no effect</text>
+
+  <!-- 2. relative -->
+  <rect x="220" y="54" width="180" height="190" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="310" y="78" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">relative</text>
+  <rect x="240" y="98" width="120" height="44" rx="6" fill="none" stroke="#93c5fd" stroke-dasharray="4,3" stroke-width="2"/>
+  <rect x="256" y="114" width="120" height="44" rx="6" fill="#2563eb"/>
+  <text x="316" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Moved from self</text>
+  <text x="310" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">Original dashed space</text>
+  <text x="310" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">is preserved in flow</text>
+
+  <!-- 3. absolute -->
+  <rect x="416" y="54" width="188" height="190" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="510" y="78" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle">absolute</text>
+  <rect x="432" y="92" width="156" height="96" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <text x="510" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#78350f" text-anchor="middle">Parent (position: relative)</text>
+  <rect x="526" y="96" width="58" height="24" rx="5" fill="#dc2626"/>
+  <text x="555" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">BADGE</text>
+  <text x="510" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">Anchored to positioned</text>
+  <text x="510" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#92400e" text-anchor="middle">ancestor (out of flow)</text>
+
+  <!-- 4. fixed -->
+  <rect x="620" y="54" width="176" height="190" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="708" y="78" font-family="Consolas, monospace" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">fixed</text>
+  <rect x="636" y="92" width="144" height="96" rx="8" fill="#ffffff" stroke="#22c55e" stroke-width="2"/>
+  <text x="708" y="132" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Viewport Window</text>
+  <rect x="694" y="156" width="80" height="26" rx="5" fill="#16a34a"/>
+  <text x="734" y="173" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">Top ↑</text>
+  <text x="708" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#166534" text-anchor="middle">Pinned to screen;</text>
+  <text x="708" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#166534" text-anchor="middle">stays while scrolling!</text>
+</svg>

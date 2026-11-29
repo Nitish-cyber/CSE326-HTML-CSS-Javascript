@@ -1,6 +1,9 @@
-# Track ONLY root reading guides, diagrams, README.md, and .gitignore (no folders on GitHub)
+# Track root study guides, diagrams, README, .gitignore, and classroom .pptx files in CSE326 PPTs/
 /*
 !.gitignore
 !README.md
 !Unit-*.md
 !diagram-*.svg
+!CSE326 PPTs/
+CSE326 PPTs/*
+!CSE326 PPTs/*.pptx

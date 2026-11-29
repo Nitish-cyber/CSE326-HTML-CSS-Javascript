@@ -1,7 +1,10 @@
 # Unit II: Semantic HTML and Forms
 
+[← Prev: Unit I](Unit-01-HTML-Fundamentals.md) · [🏠 Home](README.md) · [📂 Unit II PPT](CSE326%20PPTs/Semantic_HTML_Page_Structure_Layout_Accessibility.pptx) · [Next: Unit III →](Unit-03-CSS-Cascading-Style-Sheets.md)
+
+> [!NOTE]
 > **Comprehensive Student Reading Guide + 30 Practice MCQs**  
-> *Aligned with `Semantic_HTML_Page_Structure_Layout_Accessibility.pptx` & `CSE326_HTML_Logical_Semantic_TAGS UNIT2  pptx.pptx`*
+> Aligned with `Semantic_HTML_Page_Structure_Layout_Accessibility.pptx` & `CSE326_HTML_Logical_Semantic_TAGS UNIT2  pptx.pptx`.
 
 ![Semantic HTML Layout](diagram-semantic-layout.svg)
 
@@ -146,28 +149,50 @@ Forms collect user input inside `<form action="..." method="...">`:
 </form>
 ```
 
-### Crucial Form Attributes & Differences
-| Attribute | What it does |
-|---|---|
-| `type="range"` vs `type="number"` | `range` displays a slider; `number` displays a numeric box with spinner arrows |
-| `type="hidden"` | Stores data sent on submit without showing an input box on screen |
-| `checked` vs `selected` | `checked` pre-selects radio/checkbox; `selected` pre-selects an `<option>` |
-| `readonly` vs `disabled` | Both block user editing, but **`readonly` IS submitted** with the form while **`disabled` is NOT submitted** |
-| `multiple` | Lets `<select>` or `<input type="file">` accept multiple items |
-| `accept="image/png, image/jpeg"` | Hints allowed file types on `<input type="file">` |
-| `<datalist>` | Provides autocomplete suggestions for an `<input list="...">` while still allowing custom typing |
-| `<button>` default type | Inside a `<form>`, `<button>` defaults to `type="submit"`! Use `type="button"` for non-submit buttons |
+### Native Accordion (`<details>` + `<summary>`) & Autocomplete (`<datalist>`)
+```html
+<details>
+  <summary>Click to view Exam Instructions</summary>
+  <p>Bring your university ID card. No JavaScript needed for this toggle!</p>
+</details>
+
+<label for="cityInput">Choose City:</label>
+<input id="cityInput" list="cities" name="city" placeholder="Type or select...">
+<datalist id="cities">
+  <option value="Jalandhar">
+  <option value="Delhi">
+  <option value="Bengaluru">
+</datalist>
+```
+
+> [!WARNING]
+> **Common Form Traps:**
+> - **`readonly` vs `disabled`:** `readonly` values **ARE submitted** with the form; `disabled` values are **NOT submitted**.
+> - **Default `<button>` inside `<form>`:** Defaults to `type="submit"`! Always write `type="button"` for non-submit buttons.
+> - **Radio buttons:** Must share the **exact same `name`** attribute so only one choice can be selected.
 
 ---
 
 ## 4. Built-in HTML5 Form Validation
 HTML5 validates inputs automatically before submitting:
+```html
+<form action="/verify" method="post">
+  <label for="pin">6-Digit PIN:</label>
+  <input type="text" id="pin" name="pin" pattern="[0-9]{6}" title="Enter 6 digits" required>
+
+  <label for="code">Read-only Code:</label>
+  <input type="text" id="code" name="code" value="CSE326" readonly>
+  <button type="submit">Verify</button>
+</form>
+```
 - **`required`** — Field cannot be left blank.
 - **`minlength` / `maxlength`** — Minimum and maximum **text character length**.
 - **`min` / `max` / `step`** — Numeric/date bounds and allowed step increments.
 - **`pattern="[0-9]{6}"`** — Input must match the Regular Expression (pair with `title="Enter 6 digits"` so browsers show a helpful hint!).
 - **`novalidate`** — Placed on `<form>` to skip built-in browser validation when using custom JS validation.
-- **Security Rule:** Client-side HTML5/JS validation improves user experience, but **server-side validation is always required** because client checks can be bypassed!
+
+> [!IMPORTANT]
+> Client-side HTML5/JS validation improves user experience, but **server-side validation is always required** because client checks can be bypassed!
 
 ---
 
@@ -214,10 +239,28 @@ Use `<table>` ONLY for **tabular data** (marks, schedules, prices) — NEVER for
 
 ## 6. Responsive Content Structuring
 HTML sets up clean structure so CSS can adapt it to phones, tablets, and desktops:
+```html
+<!-- Responsive Art-Direction Image -->
+<picture>
+  <source media="(min-width: 800px)" srcset="banner-wide.jpg">
+  <img src="banner-mobile.jpg" alt="Course Banner">
+</picture>
+
+<!-- Scrollable Wrapper for Wide Tables on Mobile -->
+<div style="overflow-x: auto;">
+  <table><!-- wide data columns --></table>
+</div>
+```
 - Always include `<meta name="viewport" content="width=device-width, initial-scale=1.0">`.
 - Keep HTML order logical (`header` → `main` → `aside` → `footer`) so mobile stacked layouts show main content before sidebars.
-- Use `<picture>` with `<source media="(min-width: 800px)" srcset="...">` or `<img srcset="...">` to serve appropriately sized images per device.
-- Wrap wide tables in `<div style="overflow-x: auto;">` so they scroll cleanly on narrow phone screens without breaking page width.
+
+> [!TIP]
+> **Top 5 Unit II Exam Traps:**
+> 1. `<header>` is inside `<body>` (visible); `<head>` holds metadata (invisible).
+> 2. Decorative images use **`alt=""`**, while meaningful images need descriptive `alt` text.
+> 3. `<label for="x">` connects to `<input id="x">` (never rely on `placeholder` alone!).
+> 4. File uploads require `method="post"` and **`enctype="multipart/form-data"`**.
+> 5. `colspan` merges columns horizontally; `rowspan` merges rows vertically.
 
 ---
 
@@ -438,3 +481,7 @@ HTML sets up clean structure so CSS can adapt it to phones, tablets, and desktop
 30. **B** — `overflow-x: auto` allows horizontal scrolling inside the table wrapper only.
 
 </details>
+
+---
+
+[← Prev: Unit I](Unit-01-HTML-Fundamentals.md) · [🏠 Home](README.md) · [Next: Unit III →](Unit-03-CSS-Cascading-Style-Sheets.md)
